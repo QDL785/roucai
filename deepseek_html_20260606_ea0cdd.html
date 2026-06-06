@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>重庆火锅 · 肉菜小词典 | 汉语学习平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff5f5;
+            font-family: 'Segoe UI', 'Roboto', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            color: #2c2c2c;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(180, 40, 40, 0.2);
+            overflow: hidden;
+            padding: 2rem 1.8rem 2.5rem 1.8rem;
+            transition: all 0.2s;
+        }
+
+        .hero {
+            text-align: center;
+            border-bottom: 3px solid #dc2f2f;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b91c1c, #e64b2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0;
+        }
+
+        .hero h1::before {
+            content: "🥘";
+            font-size: 2.5rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #c0392b;
+            margin-right: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .hero h1::after {
+            content: "🌶️";
+            font-size: 2.5rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #c0392b;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem 1.6rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .dish-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s ease-in-out;
+            box-shadow: 0 6px 14px rgba(190, 50, 30, 0.08);
+            border: 1px solid #ffe0e0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -12px rgba(200, 60, 40, 0.25);
+            border-color: #f0b3b3;
+        }
+
+        .img-wrapper {
+            background: #fef7f7;
+            padding: 1rem 1rem 0rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 190px;
+            border-bottom: 2px solid #ffdede;
+        }
+
+        .dish-img {
+            max-width: 100%;
+            max-height: 160px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.2s;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.02);
+        }
+
+        .dish-info {
+            padding: 1.2rem 1rem 1.5rem 1rem;
+            text-align: center;
+            flex: 1;
+        }
+
+        .dish-name-cn {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #bc2a2a;
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .pinyin {
+            font-size: 1rem;
+            color: #b1624b;
+            background: #fff1ed;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            margin: 0.6rem 0;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .english {
+            font-size: 0.9rem;
+            color: #6f4e3e;
+            background: #fef7f2;
+            padding: 0.3rem 0.7rem;
+            border-radius: 24px;
+            display: inline-block;
+            font-style: normal;
+            font-weight: 500;
+            border-left: 3px solid #e25c3a;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero h1::before,
+            .hero h1::after {
+                font-size: 1.8rem;
+            }
+            .dish-name-cn {
+                font-size: 1.6rem;
+            }
+            .menu-grid {
+                gap: 1.3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>重庆火锅 · 肉菜小词典</h1>
+    </div>
+
+    <!-- 肉菜网格展示区：8道经典火锅荤菜 -->
+    <div class="menu-grid">
+        <!-- 1. 肥牛卷 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="肥牛卷.jpg" alt="肥牛卷 | fat beef rolls" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E8%82%A5%E7%89%9B%E5%8D%B7.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">肥牛卷</div>
+                <div class="pinyin">féi niú juǎn</div>
+                <div class="english">Fat Beef Rolls</div>
+            </div>
+        </div>
+        <!-- 2. 黄喉 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="黄喉.jpg" alt="黄喉 | pig's aorta" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%BB%84%E5%96%89.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">黄喉</div>
+                <div class="pinyin">huáng hóu</div>
+                <div class="english">Pig's Aorta</div>
+            </div>
+        </div>
+        <!-- 3. 鸡爪 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="鸡爪.jpg" alt="鸡爪 | chicken feet" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%B8%A1%E7%88%AA.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">鸡爪</div>
+                <div class="pinyin">jī zhuǎ</div>
+                <div class="english">Chicken Feet</div>
+            </div>
+        </div>
+        <!-- 4. 羊肉卷 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="羊肉卷.jpg" alt="羊肉卷 | lamb rolls" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E7%BE%8A%E8%82%89%E5%8D%B7.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">羊肉卷</div>
+                <div class="pinyin">yáng ròu juǎn</div>
+                <div class="english">Lamb Rolls</div>
+            </div>
+        </div>
+        <!-- 5. 鸭肠 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="鸭肠.jpg" alt="鸭肠 | duck intestines" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E9%B8%AD%E8%82%A0.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">鸭肠</div>
+                <div class="pinyin">yā cháng</div>
+                <div class="english">Duck Intestines</div>
+            </div>
+        </div>
+        <!-- 6. 毛肚 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="毛肚.jpg" alt="毛肚 | beef tripe" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E6%AF%9B%E8%82%9A.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">毛肚</div>
+                <div class="pinyin">máo dù</div>
+                <div class="english">Beef Tripe</div>
+            </div>
+        </div>
+        <!-- 7. 牛肉 (路径修改为牛肉.png) -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="牛肉.png" alt="牛肉 | beef" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E7%89%9B%E8%82%89.png%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">牛肉</div>
+                <div class="pinyin">niú ròu</div>
+                <div class="english">Beef</div>
+            </div>
+        </div>
+        <!-- 8. 午餐肉 -->
+        <div class="dish-card">
+            <div class="img-wrapper">
+                <img class="dish-img" src="午餐肉.jpg" alt="午餐肉 | luncheon meat" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffe0d4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2212%22%20fill%3D%22%23b34e3a%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E%E5%8D%88%E9%A4%90%E8%82%89.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+            </div>
+            <div class="dish-info">
+                <div class="dish-name-cn">午餐肉</div>
+                <div class="pinyin">wǔ cān ròu</div>
+                <div class="english">Luncheon Meat</div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
